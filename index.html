@@ -30,15 +30,55 @@ nav b{font:400 23px "Lilita One",Impact,sans-serif;margin-right:auto}
 nav a{text-decoration:none;padding:11px 0}nav a:hover{text-decoration:underline}
 .top{display:grid;gap:22px;padding:clamp(14px,2.4vw,32px) max(16px,4vw,calc(50vw - 620px)) 0}
 .top p{font-size:18px;margin:12px 0 18px}
-.geser{overflow-x:auto;scrollbar-width:none;margin-top:18px;background:linear-gradient(#8fd6ce 40%,var(--t) 60%)}.geser::-webkit-scrollbar{display:none}
-#kos{position:relative;min-width:900px;background:var(--t)}#kos>img{display:block;width:100%;height:auto}
-#tk{display:grid;align-items:start;grid-template-columns:repeat(5,19.1%);margin-left:2.4%}
-#tk button{all:unset;box-sizing:border-box;cursor:pointer;display:block;text-align:center;padding:6px 6px 26px}
-#tk button::before{content:"";position:absolute;top:0;bottom:0;width:19.1%;margin-left:-6px}
-#tk button:focus-visible b{outline:4px solid var(--m);outline-offset:4px}
-#tk b{font:400 clamp(24px,2.3vw,34px)/1 "Lilita One",Impact,sans-serif;text-transform:uppercase}
-#tk span{display:flex;align-items:center;justify-content:center;min-height:68px;margin-top:10px;padding:6px 10px;font-weight:800;line-height:1.25;border:3px solid transparent;border-radius:12px;color:#6f1d16}
-#tk [aria-pressed=true] span{background:var(--p);border-color:var(--n);color:var(--n);box-shadow:4px 4px 0 var(--n)}
+.geser{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;position:relative}.geser::-webkit-scrollbar{display:none}
+#kos{position:relative;min-width:900px;padding-top:48px}
+#pg{position:relative;aspect-ratio:2000/890;background:linear-gradient(transparent 57.5%,var(--t) 57.5%)}
+.tk{all:unset;position:absolute;bottom:4%;width:22.6%;cursor:pointer;-webkit-tap-highlight-color:transparent;animation:jatuh .8s calc(var(--i)*.12s + .2s) cubic-bezier(.3,1.5,.5,1) backwards}
+.tk::before{content:"";position:absolute;left:18%;right:14%;bottom:-1.5%;height:6%;border-radius:50%;background:#4c8c7c}
+.tk svg{display:block;width:100%;height:auto;overflow:visible;position:relative}
+.nf{transform-origin:226px 745px;animation:napas 2.6s calc(var(--i)*-.55s) ease-in-out infinite}
+.lc{transform-origin:226px 745px}.on .lc{animation:lompat .62s cubic-bezier(.3,.7,.4,1)}
+.ng .lc{animation:goyang .5s ease-in-out infinite alternate}
+.tk:hover .nf{animation-duration:.9s}
+.tg{transform-origin:168px 385px;animation:lambai .55s ease-in-out infinite alternate}
+.kd{opacity:0}.kd.ya{opacity:1}.mt{opacity:0}.ng .mt{opacity:1}
+.tk:focus-visible .lc{filter:drop-shadow(0 0 5px var(--m))}
+.bl{position:absolute;left:50%;z-index:3;width:max-content;max-width:min(270px,26vw + 130px);padding:10px 14px;background:var(--p);border:3px solid var(--n);border-radius:14px;font-weight:800;line-height:1.28;text-align:center;box-shadow:4px 4px 0 var(--n);transform:translateX(-50%) scale(0);transform-origin:50% 120%;transition:transform .22s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.bl::after{content:"";position:absolute;left:50%;bottom:-10px;width:14px;height:14px;margin-left:-8px;background:var(--p);border:solid var(--n);border-width:0 3px 3px 0;transform:rotate(45deg)}
+.on .bl{transform:translateX(-50%) scale(1)}.on{z-index:4}
+.tk:first-child .bl{left:0;transform-origin:113px 120%;transform:scale(0)}.tk:first-child.on .bl{transform:scale(1)}.tk:first-child .bl::after{left:min(113px,46%)}
+.tk:nth-child(5) .bl{left:auto;right:0;transform-origin:60% 120%;transform:scale(0)}.tk:nth-child(5).on .bl{transform:scale(1)}
+.bl i{font-style:normal;opacity:0}.bl i.ya{opacity:1}
+#nm{display:grid;grid-template-columns:repeat(5,19.1%);padding:10px 0 16px 2.4%;background:var(--t);text-align:center}
+#nm b{display:block;font:400 clamp(24px,2.3vw,34px)/1.1 "Lilita One",Impact,sans-serif;text-transform:uppercase}#nm span{font-weight:800;color:#6f1d16}
+.aym{position:absolute;bottom:1%;width:6%;z-index:5;cursor:pointer}.aym img{display:block;width:100%;height:auto;animation:petok .34s ease-in-out infinite alternate;transform-origin:50% 100%}
+#a1{left:38%;animation:jalan 22s linear infinite}#a2{left:57.4%;width:5.4%}#a2 img{animation:patuk 2.8s ease-in-out infinite}
+.aym span{position:absolute;left:50%;bottom:104%;transform:translateX(-50%);background:var(--p);border:3px solid var(--n);border-radius:10px;padding:2px 10px;font-weight:800;opacity:0}.aym.on span{opacity:1}
+.aw{position:absolute;left:0;width:190px;opacity:.75;animation:awan 60s linear infinite}
+.top,nav{position:relative;z-index:2}header{position:relative}
+.ket{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:center;align-items:center;background:var(--t);padding:0 16px 30px;font-weight:800;text-align:center}
+.pita{background:var(--m);color:#fff;border-block:4px solid var(--n);overflow:hidden;white-space:nowrap;font:400 clamp(22px,2.6vw,32px)/1 "Lilita One",Impact,sans-serif;padding:14px 0}
+.pita div{display:inline-block;animation:pita 26s linear infinite}.pita span{padding-right:.7em}.pita span::after{content:"";display:inline-block;width:.42em;height:.42em;margin-left:.7em;background:var(--k);border-radius:50%;vertical-align:.12em}
+h1 i{font-style:normal;display:inline-block;animation:muncul .55s calc(var(--w)*.07s) cubic-bezier(.3,1.6,.5,1) backwards}
+.sos a{transition:transform .15s,box-shadow .15s;animation:geser .5s calc(var(--w)*.08s + .25s) cubic-bezier(.3,1.3,.5,1) backwards}
+.sos a:hover{transform:translate(3px,3px) rotate(-.6deg);box-shadow:2px 2px 0 var(--n)}.sos a:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--n)}
+.pc{position:absolute;width:14px;height:14px;border:3px solid var(--n);z-index:6;pointer-events:none}
+#tv{overflow:visible}.ant{transform-origin:256px 46px;animation:lambai .18s ease-in-out infinite alternate}.ply{transform-origin:215px 166px;animation:denyut 1s ease-in-out infinite alternate}
+.grs{animation:garis 1.6s linear infinite}.ay3{transform-origin:476px 285px;animation:patuk 2.2s ease-in-out infinite}
+@keyframes jatuh{from{transform:translateY(-120%)}}
+@keyframes napas{50%{transform:scale(1.012,.982)}}
+@keyframes lompat{0%{transform:scale(1.1,.86)}35%{transform:translateY(-70px) scale(.95,1.06)}70%{transform:scale(1.07,.91)}100%{transform:none}}
+@keyframes goyang{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg) translateY(-6px)}}
+@keyframes lambai{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}
+@keyframes petok{from{transform:rotate(-6deg)}to{transform:rotate(6deg) translateY(-7%)}}
+@keyframes patuk{0%,62%,78%,100%{transform:none}70%,86%{transform:rotate(-16deg) scaleY(.92)}}
+@keyframes jalan{0%{left:38%;transform:none}45%{left:3%;transform:none}47%{left:3%;transform:scaleX(-1)}92%{left:38%;transform:scaleX(-1)}94%{left:38%;transform:none}}
+@keyframes awan{from{transform:translateX(-220px)}to{transform:translateX(105vw)}}
+@keyframes pita{to{transform:translateX(-50%)}}
+@keyframes muncul{from{transform:translateY(26px) scale(.6) rotate(-6deg);opacity:0}}
+@keyframes geser{from{transform:translateX(60px);opacity:0}}
+@keyframes denyut{to{transform:scale(1.2)}}
+@keyframes garis{from{transform:translateY(-20px)}to{transform:translateY(150px)}}
 .ft{background:var(--k)}
 .seri{display:grid;gap:28px;align-items:center}.seri p{margin-top:12px;font-size:18px}
 .vid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:24px;list-style:none;margin:0;padding:0}
@@ -49,7 +89,7 @@ nav a{text-decoration:none;padding:11px 0}nav a:hover{text-decoration:underline}
 .sos a:hover,.sos a:first-child:hover{background:var(--n);color:#fff}.sos span{font-size:15px;font-weight:600}
 footer{background:var(--n);color:#fff;padding:26px max(16px,4vw,calc(50vw - 620px));display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 @media(min-width:700px){.top{grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}.seri.ksg{grid-template-columns:1fr 1.2fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
 </style></head><body>
 <header>
 <nav aria-label="Utama"><b>bangunin.crizve</b><a href="#series">Series</a></nav>
@@ -60,25 +100,92 @@ footer{background:var(--n);color:#fff;padding:26px max(16px,4vw,calc(50vw - 620p
 <a href="https://www.youtube.com/channel/UCh1g5o3hVnRifXyC8xAHmRA">YouTube <span>Versi layar lebar</span></a>
 <a href="https://www.facebook.com/1573360459188711">Facebook <span>Reels</span></a>
 <a href="https://www.threads.net/@bangunin.crizve">Threads <span>@bangunin.crizve</span></a></div></div>
-<div class="geser" id="gs"><div id="kos"><img src="karakter.webp" width="2000" height="830" alt="Bonar, Cut, Unin, Bayu, dan Gendis berdiri berjajar bersama dua ekor ayam"><div id="tk"></div></div></div>
+<div class="geser" id="gs"><div id="kos"><svg class="aw" style="top:0" viewBox="0 0 190 80" aria-hidden="true"><path d="M30 74a22 22 0 010-44 34 34 0 0164-10 27 27 0 0146 16 19 19 0 0112 38z" fill="#fffaf0"/></svg><svg class="aw" style="top:110px;width:130px;animation-duration:84s;animation-delay:-38s" viewBox="0 0 190 80" aria-hidden="true"><path d="M30 74a22 22 0 010-44 34 34 0 0164-10 27 27 0 0146 16 19 19 0 0112 38z" fill="#fffaf0"/></svg><div id="pg"></div><div id="nm"></div></div></div>
+<div class="ket"><span>Tekan tokohnya, mereka bisa ngomong.</span><button type="button" id="sr" aria-pressed="true">Suara: nyala</button></div>
 </header>
+<div class="pita" aria-hidden="true"><div id="pt"></div></div>
 
 <section class="b ft" id="series"><div class="seri ksg" id="seri"><div><h2>Series segera hadir di sini</h2><p>Nanti semua episode bisa ditonton langsung dari halaman ini. Sementara itu, ikuti sosial medianya dulu.</p></div>
 <svg viewBox="0 0 560 300" role="img" aria-label="Layar televisi tua yang masih kosong, ditonton seekor ayam" id="tv"></svg></div></section>
 <footer><span>bangunin.crizve</span><span>#BanguninUnin #ManusiaSetengahWaras</span></footer>
 
 <script>{
-const $=i=>document.getElementById(i),N='#271c22';
-const box=(x,y,w,h,d,c)=>`<g stroke="${N}" stroke-width="4" stroke-linejoin="round"><path d="M${x} ${y}l${d} ${-d*.7}h${w}l${-d} ${d*.7}z" fill="${c}"/><path d="M${x} ${y}l${d} ${-d*.7}h${w}l${-d} ${d*.7}z" fill="#fff" fill-opacity=".35"/><path d="M${x+w} ${y}l${d} ${-d*.7}v${h}l${-d} ${d*.7}z" fill="${c}"/><path d="M${x+w} ${y}l${d} ${-d*.7}v${h}l${-d} ${d*.7}z" fill="${N}" fill-opacity=".3"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/></g>`;
-const L=(d,w=5)=>`<path d="${d}" fill="none" stroke="${N}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-// nama, sifat, ucapan saat diketuk (urutan kiri ke kanan di gambar)
-const T=[['Bonar','Tanpa rem','Gue punya ide. Dengerin dulu.'],['Cut','Kalem, tapi nekat','Salah tempat? Oke, kita lihat.'],['Unin','Hidupnya absurd','Kamar nomor enam? Kos gue cuma punya lima.'],['Bayu','Cuek, tapi benar','Udah gue bilang.'],['Gendis','Waras, tapi capek','Gue catat.']];
-$('tk').innerHTML=T.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="false"><b>${t[0]}</b><span>${t[1]}</span></button>`).join('');
-const tb=[...$('tk').children],say=i=>tb.forEach((b,j)=>{const on=i===j&&b.ariaPressed!=='true';b.ariaPressed=on;b.lastChild.textContent=T[j][on?2:1]});
-tb.forEach((b,i)=>b.onclick=()=>say(i));
-$('gs').scrollLeft=($('kos').offsetWidth-$('gs').clientWidth)/2;
+const $=i=>document.getElementById(i),N='#271c22',diam=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const acak=(a,b)=>a+Math.random()*(b-a);
 
-$('tv').innerHTML=`<path d="M0 282h560" stroke="${N}" stroke-width="5"/>`+box(110,70,270,190,40,'#f95a2b')+box(140,260,30,20,8,'#c9825a')+box(320,260,30,20,8,'#c9825a')+`<rect x="130" y="90" width="176" height="150" rx="14" fill="#ffe9b0" stroke="${N}" stroke-width="5"/><path d="M196 138l54 28-54 28z" fill="#ffc629" stroke="${N}" stroke-width="5" stroke-linejoin="round"/><circle cx="343" cy="120" r="14" fill="#ffc629" stroke="${N}" stroke-width="5"/><circle cx="343" cy="162" r="14" fill="#fff" stroke="${N}" stroke-width="5"/>`+L('M326 196h34M326 210h34M326 224h34')+`<path d="M250 42L210 4M262 42l44-38" stroke="${N}" stroke-width="6" stroke-linecap="round"/>`+`<image href="subuh.webp" x="420" y="132" width="112" height="160"/>`;
+/* TOKOH
+   x: posisi, atas: puncak kepala, mata & mulut: koordinat wajah, nada: tinggi suara (Hz), cepat: detik per huruf
+   kata: kalimat yang diucapkan bergiliran. Yang pertama adalah tagline tokohnya.
+   suara: isi dengan rekaman asli, satu per kalimat, misalnya ['suara/bonar-1.mp3','suara/bonar-2.mp3'].
+   Selama kosong, tokoh memakai suara gumam kartun. */
+const T=[
+{id:'bonar',n:'Bonar',sifat:'Tanpa rem',x:236,atas:70,kulit:'#b86e3e',dagu:'#a65e3b',mata:[166,236,257,234],mulut:[217,296,30,22],nada:165,cepat:.045,suara:[],
+ kata:['Rem itu buat orang yang nggak punya ide.','Gue punya ide. Dengerin dulu, paniknya nanti.','Tenang. Kalau gagal, kita bikin usaha baru.']},
+{id:'cut',n:'Cut',sifat:'Kalem, tapi nekat',x:618,atas:90,kulit:'#fec38c',dagu:'#f1ae7c',mata:[180,243,256,240],mulut:[225,288,25,13],nada:290,cepat:.06,suara:[],
+ kata:['Gue emang kalem. Rencananya yang nekat.','Salah tempat? Oke, kita lihat.','Senyum dulu. Bongkarnya belakangan.']},
+{id:'unin',n:'Unin',sifat:'Hidupnya absurd',x:1000,atas:45,kulit:'#ed9d68',dagu:'#e79666',mata:[185,227,259,225],mulut:[229,274,25,13],nada:205,cepat:.055,suara:[],
+ kata:['Hidup gue normal. Kejadiannya yang nggak.','Kamar nomor enam? Kos gue cuma punya lima.','Bentar. Ini salah gue lagi, ya?']},
+{id:'bayu',n:'Bayu',sifat:'Cuek, tapi benar',x:1385,atas:8,kulit:'#da8c55',dagu:'#d88853',mata:[178,203,265,201],mulut:[218,246,17,9],nada:112,cepat:.085,suara:[],
+ kata:['Udah gue bilang. Lo aja yang nggak denger.','Hm.','Nggak ikutan. Tapi gue tahu jawabannya.']},
+{id:'gendis',n:'Gendis',sifat:'Waras, tapi capek',x:1758,atas:87,kulit:'#febd81',dagu:'#eea975',mata:[194,237,282,238],mulut:[237,285,20,9],nada:245,cepat:.065,suara:[],
+ kata:['Semua gue catat. Termasuk yang lo sesali.','Gue masih waras. Capek, tapi waras.','Ulangi pelan-pelan. Gue lagi nulis.']}];
+
+const wajah=t=>{const[a,b,c,d]=t.mata,[x,y,w,h]=t.mulut,lid=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="26" ry="29" fill="${t.kulit}"/><path d="M${x-19} ${y+4}q19 15 38 0" fill="none" stroke="${N}" stroke-width="6" stroke-linecap="round"/>`;
+ return`<g class="kd">${lid(a,b)}${lid(c,d)}</g><g class="mt"><radialGradient id="g-${t.id}"><stop offset=".72" stop-color="${t.dagu}"/><stop offset="1" stop-color="${t.dagu}" stop-opacity="0"/></radialGradient><ellipse cx="${x}" cy="${y}" rx="${w*1.3}" ry="${h*1.35}" fill="url(#g-${t.id})"/><g class="mu" transform="translate(${x} ${y})"><ellipse rx="15" ry="12" fill="#5a1620" stroke="${N}" stroke-width="5"/><path d="M-9 6q9-9 18 0-9 8-18 0z" fill="#e8655a"/></g></g>`};
+$('pg').innerHTML=T.map((t,i)=>`<button type="button" class="tk" style="--i:${i};left:${(t.x-226)/20}%" aria-label="${t.n}, ${t.sifat}. Tekan untuk mendengar."><svg viewBox="0 0 452 760" aria-hidden="true"><g class="nf"><g class="lc"><image href="${t.id}.webp" width="452" height="760"/>${t.id==='bonar'?'<g class="tg"><image href="bonar-tangan.webp" width="452" height="760"/></g>':''}${wajah(t)}</g></g></svg><span class="bl" style="bottom:${100-t.atas/7.6+2}%"></span></button>`).join('')
+ +'<div class="aym" id="a1"><span>Petok!</span><img src="subuh.webp" alt="" width="329" height="495"></div><div class="aym" id="a2"><span>Petok?</span><img src="subuh.webp" alt="" width="329" height="495"></div>';
+$('nm').innerHTML=T.map(t=>`<div><b>${t.n}</b><span>${t.sifat}</span></div>`).join('');
+$('pt').innerHTML='<span>Manusia setengah waras</span><span>Penghuni semesta</span><span>Cerita renyah</span>'.repeat(8);
+const h1=document.querySelector('h1');h1.setAttribute('aria-label',h1.textContent);h1.innerHTML=h1.textContent.split(' ').map((w,i)=>`<i aria-hidden="true" style="--w:${i}">${w}</i>`).join(' ');
+document.querySelectorAll('.sos a').forEach((a,i)=>a.style.setProperty('--w',i));
+const tb=[...document.querySelectorAll('.tk')],gs=$('gs');
+gs.scrollLeft=($('kos').offsetWidth-gs.clientWidth)/2;
+
+// suara gumam: satu bunyi vokal per huruf hidup, dengan nada khas tiap tokoh
+let ac=null,nyala=true,utama=null;
+const siap=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;if(!ac){ac=new C();utama=ac.createGain();utama.gain.value=1.6;utama.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac};
+const V={a:[800,1250],i:[310,2200],u:[330,800],e:[500,1750],o:[480,950]};
+const bunyi=(v,f0,t,d)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f0*1.05,t);o.frequency.linearRampToValueAtTime(f0*.94,t+d);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.014);g.gain.setValueAtTime(1,t+d*.6);g.gain.linearRampToValueAtTime(0,t+d);
+ V[v].forEach((f,i)=>{const b=ac.createBiquadFilter(),h=ac.createGain();b.type='bandpass';b.frequency.value=f*(f0>220?1.12:1);b.Q.value=7;h.gain.value=i?.5:1;o.connect(b);b.connect(h);h.connect(g)});
+ g.connect(utama);o.start(t);o.stop(t+d+.02);return o};
+const petok=()=>{if(!nyala||!siap())return;[0,.13,.26].forEach((d,i)=>{const t=ac.currentTime+d,o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.setValueAtTime(i>1?620:480,t);o.frequency.exponentialRampToValueAtTime(i>1?980:360,t+.1);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+(i>1?.24:.1));o.connect(g);g.connect(utama);o.start(t);o.stop(t+.26)})};
+
+let aksi=null;
+const mulut=(b,v)=>{const t=T[tb.indexOf(b)],k=v?{a:[1,1.1],i:[1.15,.45],u:[.6,.7],e:[1.1,.7],o:[.75,1.05]}[v]:[1,.16];b.querySelector('.mu').setAttribute('transform',`translate(${t.mulut[0]} ${t.mulut[1]}) scale(${k[0]} ${k[1]})`)};
+const stop=()=>{if(!aksi)return;aksi.w.forEach(clearTimeout);aksi.o.forEach(o=>{try{o.stop()}catch{}});aksi.r?.pause();aksi.b.classList.remove('on','ng');aksi=null};
+const giliran=T.map(()=>0);
+const ngomong=(i,bersuara)=>{stop();const t=T[i],b=tb[i],n=giliran[i]++%t.kata.length,k=t.kata[n],bl=b.querySelector('.bl'),me=aksi={b,w:[],o:[]};
+ bl.innerHTML=k.split(' ').map(w=>`<span style="white-space:nowrap">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join(' ');
+ const hr=[...bl.querySelectorAll('i')];void b.offsetWidth;b.classList.add('on');
+ const nanti=(f,s)=>me.w.push(setTimeout(f,s*1e3)),bisa=bersuara&&nyala&&siap(),rek=bisa&&t.suara[n];
+ const mulai=.3;let d=mulai,j=0;const t0=ac?ac.currentTime:0;
+ if(rek){me.r=new Audio(rek);me.r.play().catch(()=>{})}
+ nanti(()=>b.classList.add('ng'),mulai);mulut(b);
+ [...k].forEach(c=>{if(c===' '){d+=t.cepat*.7;return}const el=hr[j++],v=c.toLowerCase();nanti(()=>el.classList.add('ya'),d);
+  if(V[v]){if(bisa&&!rek)me.o.push(bunyi(v,t.nada*acak(.92,1.14),t0+d,t.cepat*1.9));nanti(()=>mulut(b,v),d);d+=t.cepat*1.5}
+  else if(/[.,?]/.test(c)){nanti(()=>mulut(b),d);d+=t.cepat*4}
+  else{if(/[mbp]/.test(v))nanti(()=>mulut(b),d);d+=t.cepat*.5}});
+ nanti(()=>b.classList.remove('ng'),d);nanti(()=>{if(aksi===me)stop()},d+2.6)};
+const ledak=b=>{if(diam)return;const p=$('pg').getBoundingClientRect(),r=b.getBoundingClientRect();for(let i=0;i<12;i++){const e=document.createElement('div'),s=Math.PI*2*i/12;e.className='pc';e.style.cssText=`left:${r.left-p.left+r.width/2}px;top:${r.top-p.top+r.height*.35}px;background:${['#f9a825','#f95a2b','#fffaf0','#ff8f9c'][i%4]};border-radius:${i%2?'50%':'3px'}`;$('pg').append(e);
+ e.animate([{transform:'scale(0)'},{transform:`translate(${Math.cos(s)*r.width*.62}px,${Math.sin(s)*r.width*.62}px) rotate(200deg) scale(1)`,offset:.6},{transform:`translate(${Math.cos(s)*r.width*.7}px,${Math.sin(s)*r.width*.7+46}px) rotate(320deg) scale(0)`}],{duration:850,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>e.remove()}};
+let disentuh=false;
+tb.forEach((b,i)=>b.onclick=()=>{disentuh=true;ngomong(i,true);ledak(b);if(gs.scrollWidth>gs.clientWidth+4)gs.scrollTo({left:b.offsetLeft+b.offsetWidth/2-gs.clientWidth/2,behavior:diam?'auto':'smooth'})});
+document.querySelectorAll('.aym').forEach(a=>a.onclick=()=>{petok();a.classList.add('on');setTimeout(()=>a.classList.remove('on'),900)});
+$('sr').onclick=()=>{nyala=!nyala;$('sr').textContent='Suara: '+(nyala?'nyala':'mati');$('sr').setAttribute('aria-pressed',nyala);if(!nyala)stop()};
+
+if(!diam){
+ // berkedip
+ tb.forEach(b=>{const k=b.querySelector('.kd'),f=()=>{k.classList.add('ya');setTimeout(()=>k.classList.remove('ya'),130);setTimeout(f,acak(2200,5600))};setTimeout(f,acak(1200,4000))});
+ // ngobrol sendiri tanpa suara sampai pengunjung menekan salah satu tokoh
+ let urut=2,tampak=true;new IntersectionObserver(e=>{tampak=e.at(-1).isIntersecting}).observe($('pg'));
+ const celetuk=()=>{if(disentuh)return;if(tampak&&!document.hidden){ngomong(urut,false);urut=matchMedia('(max-width:899px)').matches?2:(urut+2)%5}setTimeout(celetuk,6800)};setTimeout(celetuk,1900);
+}
+
+// televisi
+const box=(x,y,w,h,d,c)=>`<g stroke="${N}" stroke-width="5" stroke-linejoin="round"><path d="M${x} ${y}l${d} ${-d*.7}h${w}l${-d} ${d*.7}z" fill="${c}"/><path d="M${x} ${y}l${d} ${-d*.7}h${w}l${-d} ${d*.7}z" fill="#fff" fill-opacity=".35"/><path d="M${x+w} ${y}l${d} ${-d*.7}v${h}l${-d} ${d*.7}z" fill="${c}"/><path d="M${x+w} ${y}l${d} ${-d*.7}v${h}l${-d} ${d*.7}z" fill="${N}" fill-opacity=".3"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/></g>`;
+$('tv').innerHTML=`<path d="M0 282h560" stroke="${N}" stroke-width="5"/><path class="ant" d="M250 42L210 4M262 42l44-38" stroke="${N}" stroke-width="6" stroke-linecap="round"/>`+box(110,70,270,190,40,'#f95a2b')+box(140,260,30,20,8,'#c9825a')+box(320,260,30,20,8,'#c9825a')
+ +`<clipPath id="ly"><rect x="130" y="90" width="176" height="150" rx="14"/></clipPath><rect x="130" y="90" width="176" height="150" rx="14" fill="#8fd6ce"/><g clip-path="url(#ly)"><image href="unin.webp" x="132" y="96" width="172" height="289" opacity=".55"/><rect class="grs" x="130" y="90" width="176" height="18" fill="#fffaf0" opacity=".6"/><rect class="grs" style="animation-delay:-.7s" x="130" y="90" width="176" height="6" fill="#fffaf0" opacity=".7"/></g><rect x="130" y="90" width="176" height="150" rx="14" fill="none" stroke="${N}" stroke-width="5"/><path class="ply" d="M196 138l54 28-54 28z" fill="#f9a825" stroke="${N}" stroke-width="5" stroke-linejoin="round"/><circle cx="343" cy="120" r="14" fill="#f9a825" stroke="${N}" stroke-width="5"/><circle cx="343" cy="162" r="14" fill="#fffaf0" stroke="${N}" stroke-width="5"/><path d="M326 196h34M326 210h34M326 224h34" stroke="${N}" stroke-width="5" stroke-linecap="round"/><image class="ay3" href="subuh.webp" x="420" y="128" width="112" height="160"/>`;
 
 // Isi daftar ini kalau video sudah siap. Selama kosong, tampil "Series segera hadir".
 // Contoh: {judul:'Siapa Makan Nasi Gue?', link:'https://...', gambar:'cover/nasi.jpg'}
